@@ -23,13 +23,14 @@ vi.mock('../webhookService', () => ({
 
 describe('TicketService', () => {
   const mockTicket: Ticket = {
-    _id: '1',
+    ticket_number: '1',
     issue_title: 'Test Ticket',
     issue_description: 'Test Description',
     status: 'Open',
     priority: 'Medium',
     email: 'test@example.com',
     phone_number: '+15551234567',
+    notes: '',
     created: '2024-01-15T10:30:00.000Z',
     changed: '2024-01-15T10:30:00.000Z'
   };
@@ -52,7 +53,8 @@ describe('TicketService', () => {
         expect.objectContaining({
           headers: expect.objectContaining({
             'x-apikey': '68544b73bb5cccc333f6d956',
-            'CORS-API-Key': '68544b73bb5cccc333f6d956'
+            'CORS-API-Key': '68544b73bb5cccc333f6d956',
+            'Content-Type': 'application/json'
           })
         })
       );
@@ -78,7 +80,13 @@ describe('TicketService', () => {
       expect(result).toEqual(mockTicket);
       expect(axios.default.get).toHaveBeenCalledWith(
         'http://localhost:3001/rest/ticket/1',
-        expect.any(Object)
+        expect.objectContaining({
+          headers: expect.objectContaining({
+            'x-apikey': '68544b73bb5cccc333f6d956',
+            'CORS-API-Key': '68544b73bb5cccc333f6d956',
+            'Content-Type': 'application/json'
+          })
+        })
       );
     });
   });
@@ -86,7 +94,6 @@ describe('TicketService', () => {
   describe('createTicket', () => {
     it('should create a ticket successfully', async () => {
       const axios = await import('axios');
-      const { webhookService } = await import('../webhookService');
       const mockResponse = { data: mockTicket };
       vi.mocked(axios.default.post).mockResolvedValue(mockResponse);
 
@@ -96,7 +103,8 @@ describe('TicketService', () => {
         status: 'Open',
         priority: 'High',
         email: 'new@example.com',
-        phone_number: '+15551234567'
+        phone_number: '+15551234567',
+        notes: ''
       };
 
       const result = await ticketService.createTicket(createData);
@@ -105,16 +113,20 @@ describe('TicketService', () => {
       expect(axios.default.post).toHaveBeenCalledWith(
         'http://localhost:3001/rest/ticket',
         createData,
-        expect.any(Object)
+        expect.objectContaining({
+          headers: expect.objectContaining({
+            'x-apikey': '68544b73bb5cccc333f6d956',
+            'CORS-API-Key': '68544b73bb5cccc333f6d956',
+            'Content-Type': 'application/json'
+          })
+        })
       );
-      expect(webhookService.notifyTicketCreated).toHaveBeenCalledWith(mockTicket);
     });
   });
 
   describe('updateTicket', () => {
     it('should update a ticket successfully', async () => {
       const axios = await import('axios');
-      const { webhookService } = await import('../webhookService');
       const mockResponse = { data: mockTicket };
       vi.mocked(axios.default.put).mockResolvedValue(mockResponse);
 
@@ -128,32 +140,35 @@ describe('TicketService', () => {
       expect(axios.default.put).toHaveBeenCalledWith(
         'http://localhost:3001/rest/ticket/1',
         updateData,
-        expect.any(Object)
+        expect.objectContaining({
+          headers: expect.objectContaining({
+            'x-apikey': '68544b73bb5cccc333f6d956',
+            'CORS-API-Key': '68544b73bb5cccc333f6d956',
+            'Content-Type': 'application/json'
+          })
+        })
       );
-      expect(webhookService.notifyTicketUpdated).toHaveBeenCalledWith(mockTicket);
     });
   });
 
   describe('deleteTicket', () => {
     it('should delete a ticket successfully', async () => {
       const axios = await import('axios');
-      const { webhookService } = await import('../webhookService');
-      const mockGetResponse = { data: mockTicket };
       const mockDeleteResponse = { status: 204 };
-      vi.mocked(axios.default.get).mockResolvedValue(mockGetResponse);
       vi.mocked(axios.default.delete).mockResolvedValue(mockDeleteResponse);
 
       await ticketService.deleteTicket('1');
 
-      expect(axios.default.get).toHaveBeenCalledWith(
-        'http://localhost:3001/rest/ticket/1',
-        expect.any(Object)
-      );
       expect(axios.default.delete).toHaveBeenCalledWith(
         'http://localhost:3001/rest/ticket/1',
-        expect.any(Object)
+        expect.objectContaining({
+          headers: expect.objectContaining({
+            'x-apikey': '68544b73bb5cccc333f6d956',
+            'CORS-API-Key': '68544b73bb5cccc333f6d956',
+            'Content-Type': 'application/json'
+          })
+        })
       );
-      expect(webhookService.notifyTicketDeleted).toHaveBeenCalledWith(mockTicket);
     });
   });
 }); 

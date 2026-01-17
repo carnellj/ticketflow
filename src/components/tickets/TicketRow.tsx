@@ -32,7 +32,7 @@ export const TicketRow: React.FC<TicketRowProps> = ({ ticket, onEdit, onDelete }
     <tr>
       <td style={{ maxWidth: '80px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         <button
-          onClick={() => onEdit(ticket._id)}
+          onClick={() => onEdit(ticket.ticket_number || '')}
           className="btn btn-sm"
           style={{
             background: 'none',
@@ -46,15 +46,15 @@ export const TicketRow: React.FC<TicketRowProps> = ({ ticket, onEdit, onDelete }
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap'
           }}
-          title={ticket._id}
+          title={ticket.ticket_number || 'Unknown'}
         >
-          {ticket._id.length > 8 ? `${ticket._id.substring(0, 8)}...` : ticket._id}
+          {ticket.ticket_number && ticket.ticket_number.length > 8 ? `${ticket.ticket_number.substring(0, 8)}...` : (ticket.ticket_number || 'Unknown')}
         </button>
       </td>
       <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {ticket.issue_title}
       </td>
-      <td style={{ maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <td style={{ maxWidth: '250px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {ticket.issue_description}
       </td>
       <td>
@@ -67,25 +67,28 @@ export const TicketRow: React.FC<TicketRowProps> = ({ ticket, onEdit, onDelete }
           {ticket.priority}
         </span>
       </td>
-      <td style={{ maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <td style={{ maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {ticket.email}
       </td>
-      <td style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <td style={{ maxWidth: '120px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {ticket.phone_number}
+      </td>
+      <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {ticket.notes || '-'}
       </td>
       <td style={{ width: '120px', minWidth: '120px' }}>
         <div style={{ display: 'flex', gap: 'var(--spacing-xs)' }}>
           <button
-            onClick={() => onEdit(ticket._id)}
+            onClick={() => onEdit(ticket.ticket_number || '')}
             className="btn btn-sm btn-secondary"
-            aria-label={`Edit ticket ${ticket._id}`}
+            aria-label={`Edit ticket ${ticket.ticket_number || 'Unknown'}`}
           >
             ✏️
           </button>
           <button
-            onClick={() => onDelete(ticket._id)}
+            onClick={() => onDelete(ticket.ticket_number || '')}
             className="btn btn-sm btn-delete"
-            aria-label={`Delete ticket ${ticket._id}`}
+            aria-label={`Delete ticket ${ticket.ticket_number || 'Unknown'}`}
           >
             🗑️
           </button>

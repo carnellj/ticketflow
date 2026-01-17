@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 
+coverage
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -23,8 +25,14 @@ dist-ssr
 *.sln
 *.sw?
 
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+server/tickets.db
+server/db.json.backup
 
-# Terrra
+# Terraform
 .terraform
 .terraform.lock.hcl
 terraform.tfstate
@@ -32,5 +40,6 @@ terraform.tfstate.backup
 terraform.tfvars
 terraform.tfvars.backup
 terraform.tfvars.backup.backup
-terraform.tfvars.backup.backup.backup   
+terraform.tfvars.backup.backup.backup  
 
+.env.*

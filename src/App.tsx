@@ -19,27 +19,14 @@ function App() {
   const [ticketToDelete, setTicketToDelete] = useState<string | null>(null);
   const [formLoading, setFormLoading] = useState(false);
 
-  // Handle webhook errors
-  const handleWebhookError = useCallback((event: CustomEvent) => {
-    const { action, ticketId, error: webhookError } = event.detail;
-    setError(`Webhook ${action} failed for ticket ${ticketId}: ${webhookError}`);
-  }, []);
 
-  useEffect(() => {
-    // Add event listener for webhook errors
-    window.addEventListener('webhook-error', handleWebhookError as EventListener);
-    
-    // Cleanup event listener on unmount
-    return () => {
-      window.removeEventListener('webhook-error', handleWebhookError as EventListener);
-    };
-  }, [handleWebhookError]);
 
   const fetchTickets = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
       const data = await ticketService.getAllTickets();
+
       setTickets(data);
     } catch (err) {
       setError('Failed to load tickets. Please try again.');
@@ -72,7 +59,7 @@ function App() {
     
     try {
       setFormLoading(true);
-      await ticketService.updateTicket(selectedTicket._id, ticketData);
+      await ticketService.updateTicket(selectedTicket.ticket_number, ticketData);
       setShowEditModal(false);
       setSelectedTicket(null);
       await fetchTickets(); // Refresh the list
@@ -101,9 +88,9 @@ function App() {
     }
   };
 
-  const openEditModal = async (id: string) => {
+  const openEditModal = async (ticketNumber: string) => {
     try {
-      const ticket = await ticketService.getTicketById(id);
+      const ticket = await ticketService.getTicketById(ticketNumber);
       setSelectedTicket(ticket);
       setShowEditModal(true);
     } catch (err) {
@@ -112,8 +99,8 @@ function App() {
     }
   };
 
-  const openDeleteModal = (id: string) => {
-    setTicketToDelete(id);
+  const openDeleteModal = (ticketNumber: string) => {
+    setTicketToDelete(ticketNumber);
     setShowDeleteModal(true);
   };
 
@@ -185,7 +172,7 @@ function App() {
         <div className="modal-overlay" onClick={() => setShowEditModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3 className="modal-title">Edit Ticket #{selectedTicket._id}</h3>
+              <h3 className="modal-title">Edit Ticket #{selectedTicket.ticket_number}</h3>
               <button 
                 className="modal-close" 
                 onClick={() => setShowEditModal(false)}
